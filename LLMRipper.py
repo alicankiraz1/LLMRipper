@@ -226,19 +226,24 @@ def main():
     try:
         max_length = int(get_input("Enter maximum sequence length (e.g. 1024 or 2048): "))
         if max_length < 128 or max_length > 8192:
-            print("Warning: Sequence length should typically be between 128 and 8192")
+            raise ValueError(
+            f"Sequence length ({max_length}) must be between 128 and 8192. Value is out of typical range.")
         
         grad_acc_steps = int(get_input("Gradient accumulation steps (1/2/4/8): "))
         if grad_acc_steps not in [1, 2, 4, 8]:
-            print("Warning: Gradient accumulation steps should typically be 1, 2, 4, or 8")
+            raise ValueError(
+            f"Gradient accumulation steps ({grad_acc_steps}) must be 1, 2, 4, or 8.")
         
         per_device_bs = int(get_input("Per‑device train batch size (1/2/4/8): "))
         if per_device_bs not in [1, 2, 4, 8]:
-            print("Warning: Batch size should typically be 1, 2, 4, or 8")
-        
+            raise ValueError(
+            f"Per-device batch size ({per_device_bs}) must be 1, 2, 4, or 8.")
+
         num_epochs = int(get_input("Number of epochs: "))
         if num_epochs < 1 or num_epochs > 100:
-            print("Warning: Number of epochs should typically be between 1 and 100")
+            raise ValueError(
+            f"Number of epochs ({num_epochs}) must be between 1 and 100.")
+        
     except ValueError as e:
         print(f"Invalid input for hyperparameters: {e}")
         sys.exit(1)
